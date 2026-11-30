@@ -241,45 +241,36 @@ def build_identity_manifest() -> dict[str, Any]:
 
 def build_purpose_profile() -> PurposeResponse:
     return PurposeResponse(
-        owner={
-            "full_name": "Баширова Альфия Ринатовна",
-            "birth_date": "14.02.1995",
-            "birth_time": "08:10",
-            "birth_place": "Россия, Татарстан, Нурлат",
-        },
-        archetype="Создатель системы и опоры",
-        life_path=4,
-        mission=(
-            "Собирать хаос в понятную систему: знания, людей, идеи и ежедневные действия "
-            "превращать в устойчивый порядок, который помогает Альфии и её окружению расти."
-        ),
+        owner={"profile": "not configured"},
+        archetype="Not configured",
+        life_path=None,
+        mission="Set personal goals and values locally; this public example contains no personal profile.",
         pillars=[
-            "Структура: планы, ритмы, заметки, решения и проверяемые шаги.",
-            "Голос: честная коммуникация без мистификации и без самообмана.",
-            "Забота: поддержка себя, семьи и своего пространства через конкретные действия.",
-            "Мастерство: обучение, практика, улучшение навыков и финансовой устойчивости.",
-            "Свобода: выбирать своё направление, но фиксировать выбор в календаре и делах.",
+            "Structure: plans, rhythms, notes, decisions, and verifiable steps.",
+            "Communication: honest language without mystification or self-deception.",
+            "Care: practical actions that support wellbeing and daily life.",
+            "Mastery: learning, practice, and improving useful skills.",
+            "Freedom: choose a direction and translate it into concrete actions.",
         ],
         daily_protocol=[
-            "Утро: выбрать 1 главный результат дня и записать его в заметки.",
-            "Фокус: разбить результат на 3 действия по 25–50 минут.",
-            "Связь: один честный разговор или сообщение, которое продвигает важное дело.",
-            "Порядок: закрыть/удалить/обновить минимум одну старую задачу.",
-            "Вечер: сохранить вывод дня в память чата или заметки.",
+            "Morning: choose one important result and write it down.",
+            "Focus: break the result into three concrete actions.",
+            "Connection: have one honest conversation that moves something forward.",
+            "Order: complete or update one outstanding task.",
+            "Evening: record one useful lesson from the day.",
         ],
         focus_questions=[
-            "Что сегодня укрепляет мою опору, а не просто тушит тревогу?",
-            "Какой один шаг сделает мою жизнь понятнее через 30 дней?",
-            "Где мне нужна честность: с собой, с людьми или с деньгами?",
-            "Что я могу упростить, чтобы освободить энергию?",
+            "What is the most useful next step today?",
+            "What will make life clearer in 30 days?",
+            "Where is more honesty needed?",
+            "What can be simplified?",
         ],
         boundaries=[
-            "Это не медицинский, юридический или финансовый прогноз.",
-            "Дата и место рождения используются как персональный контекст и символическая рамка, а не как доказанная наука.",
-            "АКСИ должна помогать действиями: планом, вопросами, памятью, заметками и проверкой фактов.",
+            "This is a planning aid, not a medical, legal, or financial prediction.",
+            "No personal birth details are embedded in public defaults.",
+            "AKSI should support concrete plans, notes, and fact-checking.",
         ],
     )
-
 
 def sign_identity_manifest(manifest: dict[str, Any]) -> IdentityResponse:
     canonical = canonical_json(manifest)
