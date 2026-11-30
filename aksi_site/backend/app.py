@@ -122,7 +122,7 @@ class IdentityResponse(BaseModel):
 class PurposeResponse(BaseModel):
     owner: dict[str, str]
     archetype: str
-    life_path: int
+    life_path: int | None
     mission: str
     pillars: list[str]
     daily_protocol: list[str]
