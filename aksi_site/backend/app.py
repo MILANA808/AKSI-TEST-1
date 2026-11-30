@@ -35,21 +35,23 @@ BOT_SYSTEM_PROMPT = os.getenv(
 )
 AKSI_IDENTITY = os.getenv(
     "AKSI_IDENTITY",
-    "Баширова Альфия Ринатовна. Дата рождения: 14.02.1995, 08:10, Россия, Татарстан, Нурлат.",
+    "AKSI local instance.",
 )
 AKSI_INSTANCE_ID = os.getenv("AKSI_INSTANCE_ID", "aksi-local")
 AKSI_SIGNING_SECRET = os.getenv("AKSI_SIGNING_SECRET", "")
 AKSI_SIGNATURE_CLAIM = os.getenv(
     "AKSI_SIGNATURE_CLAIM",
-    "АКСИ — персональный AI-ассистент Башировой Альфии Ринатовны: предназначение, фокус, память, заметки, web-контекст и диагностика.",
+    "АКСИ — персональный AI-ассистент: фокус, память, заметки, web-контекст и диагностика.",
 )
+
+CORS_ORIGINS = [x.strip() for x in os.getenv("AKSI_CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",") if x.strip()]
 
 app = FastAPI(title="AKSI Bot Platform", version="3.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -120,7 +122,7 @@ class IdentityResponse(BaseModel):
 class PurposeResponse(BaseModel):
     owner: dict[str, str]
     archetype: str
-    life_path: int
+    life_path: int | None
     mission: str
     pillars: list[str]
     daily_protocol: list[str]
@@ -239,45 +241,36 @@ def build_identity_manifest() -> dict[str, Any]:
 
 def build_purpose_profile() -> PurposeResponse:
     return PurposeResponse(
-        owner={
-            "full_name": "Баширова Альфия Ринатовна",
-            "birth_date": "14.02.1995",
-            "birth_time": "08:10",
-            "birth_place": "Россия, Татарстан, Нурлат",
-        },
-        archetype="Создатель системы и опоры",
-        life_path=4,
-        mission=(
-            "Собирать хаос в понятную систему: знания, людей, идеи и ежедневные действия "
-            "превращать в устойчивый порядок, который помогает Альфии и её окружению расти."
-        ),
+        owner={"profile": "not configured"},
+        archetype="Not configured",
+        life_path=None,
+        mission="Set personal goals and values locally; this public example contains no personal profile.",
         pillars=[
-            "Структура: планы, ритмы, заметки, решения и проверяемые шаги.",
-            "Голос: честная коммуникация без мистификации и без самообмана.",
-            "Забота: поддержка себя, семьи и своего пространства через конкретные действия.",
-            "Мастерство: обучение, практика, улучшение навыков и финансовой устойчивости.",
-            "Свобода: выбирать своё направление, но фиксировать выбор в календаре и делах.",
+            "Structure: plans, rhythms, notes, decisions, and verifiable steps.",
+            "Communication: honest language without mystification or self-deception.",
+            "Care: practical actions that support wellbeing and daily life.",
+            "Mastery: learning, practice, and improving useful skills.",
+            "Freedom: choose a direction and translate it into concrete actions.",
         ],
         daily_protocol=[
-            "Утро: выбрать 1 главный результат дня и записать его в заметки.",
-            "Фокус: разбить результат на 3 действия по 25–50 минут.",
-            "Связь: один честный разговор или сообщение, которое продвигает важное дело.",
-            "Порядок: закрыть/удалить/обновить минимум одну старую задачу.",
-            "Вечер: сохранить вывод дня в память чата или заметки.",
+            "Morning: choose one important result and write it down.",
+            "Focus: break the result into three concrete actions.",
+            "Connection: have one honest conversation that moves something forward.",
+            "Order: complete or update one outstanding task.",
+            "Evening: record one useful lesson from the day.",
         ],
         focus_questions=[
-            "Что сегодня укрепляет мою опору, а не просто тушит тревогу?",
-            "Какой один шаг сделает мою жизнь понятнее через 30 дней?",
-            "Где мне нужна честность: с собой, с людьми или с деньгами?",
-            "Что я могу упростить, чтобы освободить энергию?",
+            "What is the most useful next step today?",
+            "What will make life clearer in 30 days?",
+            "Where is more honesty needed?",
+            "What can be simplified?",
         ],
         boundaries=[
-            "Это не медицинский, юридический или финансовый прогноз.",
-            "Дата и место рождения используются как персональный контекст и символическая рамка, а не как доказанная наука.",
-            "АКСИ должна помогать действиями: планом, вопросами, памятью, заметками и проверкой фактов.",
+            "This is a planning aid, not a medical, legal, or financial prediction.",
+            "No personal birth details are embedded in public defaults.",
+            "AKSI should support concrete plans, notes, and fact-checking.",
         ],
     )
-
 
 def sign_identity_manifest(manifest: dict[str, Any]) -> IdentityResponse:
     canonical = canonical_json(manifest)
@@ -363,9 +356,9 @@ def build_system_prompt() -> str:
     return (
         f"{BOT_SYSTEM_PROMPT}\n"
         f"Идентичность пользователя: {AKSI_IDENTITY}.\n"
-        "Профиль владельца: Баширова Альфия Ринатовна, 14.02.1995 08:10, Россия, Татарстан, Нурлат. "
-        "Твоё назначение в этом приложении: помогать Альфии превращать хаос в систему, держать фокус, "
-        "вести память, заметки, планы и честные решения. "
+        "Не предполагай личность, дату рождения, адрес или другие персональные данные владельца. "
+        "Используй только данные, которые пользователь явно сообщил в текущем взаимодействии или настроил локально. "
+        "Помогай с фокусом, памятью, заметками, планами и честными решениями. "
         "Офлайн-режим отключён: если внешний AI недоступен, не имитируй ответ. "
         "Правда об АКСИ: ты программный ассистент, а не сознательная личность; "
         "не утверждай, что помнишь данные вне текущего контекста, БД или файлов. "

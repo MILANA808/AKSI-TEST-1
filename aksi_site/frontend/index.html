@@ -87,7 +87,7 @@
         <aside class="card stack">
           <section class="stack">
             <h2>Предназначение</h2>
-            <p class="muted">Персональная карта для Башировой Альфии Ринатовны: 14.02.1995, 08:10, Россия, Татарстан, Нурлат.</p>
+            <p class="muted">Настраиваемая карта целей и фокуса. Личные данные не зашиты в публичный код.</p>
             <button id="purposeBtn" type="button" class="secondary">Открыть карту</button>
             <div id="purposeOut" class="small" style="white-space:pre-wrap;"></div>
           </section>
@@ -185,7 +185,7 @@
         chat.innerHTML = "";
         const messages = await api(`/api/chat/history?session_id=${encodeURIComponent(sessionId)}&limit=200`);
         if (messages.length === 0) {
-          addMessage("АКСИ онлайн. Я держу карту Альфии: предназначение, память, фокус и заметки.", "system");
+          addMessage("АКСИ онлайн. Я помогаю с целями, памятью, фокусом и заметками.", "system");
           return;
         }
         messages.forEach((message) => addMessage(message.content, message.role, message.created_at));
