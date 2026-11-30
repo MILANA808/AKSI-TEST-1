@@ -14,6 +14,10 @@ def test_public_identity_and_prompt_do_not_embed_personal_profile_data(tmp_path,
         assert body["manifest"]["configured_identity"] == "AKSI local instance."
         assert not re.search(r"\b\d{2}\.\d{2}\.\d{4}\b", app_module.build_system_prompt())
         assert "Профиль владельца:" not in app_module.build_system_prompt()
+        purpose = client.get("/api/purpose")
+        assert purpose.status_code == 200
+        assert purpose.json()["owner"] == {"profile": "not configured"}
+        assert purpose.json()["life_path"] is None
 
 
 def test_cors_is_configured_with_an_allowlist_and_without_credentials():
