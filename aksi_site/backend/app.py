@@ -35,21 +35,23 @@ BOT_SYSTEM_PROMPT = os.getenv(
 )
 AKSI_IDENTITY = os.getenv(
     "AKSI_IDENTITY",
-    "Баширова Альфия Ринатовна. Дата рождения: 14.02.1995, 08:10, Россия, Татарстан, Нурлат.",
+    "AKSI local instance.",
 )
 AKSI_INSTANCE_ID = os.getenv("AKSI_INSTANCE_ID", "aksi-local")
 AKSI_SIGNING_SECRET = os.getenv("AKSI_SIGNING_SECRET", "")
 AKSI_SIGNATURE_CLAIM = os.getenv(
     "AKSI_SIGNATURE_CLAIM",
-    "АКСИ — персональный AI-ассистент Башировой Альфии Ринатовны: предназначение, фокус, память, заметки, web-контекст и диагностика.",
+    "АКСИ — персональный AI-ассистент: фокус, память, заметки, web-контекст и диагностика.",
 )
+
+CORS_ORIGINS = [x.strip() for x in os.getenv("AKSI_CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",") if x.strip()]
 
 app = FastAPI(title="AKSI Bot Platform", version="3.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
