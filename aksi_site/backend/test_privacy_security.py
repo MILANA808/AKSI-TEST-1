@@ -28,3 +28,12 @@ def test_cors_is_configured_with_an_allowlist_and_without_credentials():
     assert middleware.kwargs["allow_origins"] == app_module.CORS_ORIGINS
     assert middleware.kwargs["allow_credentials"] is False
     assert "*" not in middleware.kwargs["allow_origins"]
+
+
+def test_public_purpose_ui_handles_unconfigured_owner_profile(tmp_path, monkeypatch):
+    frontend = app_module.FRONTEND_DIR / "index.html"
+    source = frontend.read_text(encoding="utf-8")
+    assert "Профиль владельца не настроен." in source
+    assert "data.owner.full_name" not in source
+    assert "data.owner.birth_date" not in source
+    assert "data.life_path != null" in source
