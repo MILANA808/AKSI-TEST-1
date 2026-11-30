@@ -299,19 +299,22 @@
         purposeOut.textContent = "Загружаю карту предназначения...";
         try {
           const data = await api("/api/purpose");
+          const owner = data.owner || {};
+          const profileLabel = owner.full_name
+            ? [owner.full_name, [owner.birth_date, owner.birth_time, owner.birth_place].filter(Boolean).join(" ")].filter(Boolean).join("\\n")
+            : "Профиль владельца не настроен.";
           purposeOut.textContent = [
-            `${data.owner.full_name}`,
-            `${data.owner.birth_date} ${data.owner.birth_time} · ${data.owner.birth_place}`,
-            `Архетип: ${data.archetype}`,
-            `Число пути: ${data.life_path}`,
-            `Миссия: ${data.mission}`,
+            profileLabel,
+            data.archetype ? `Архетип: ${data.archetype}` : null,
+            data.life_path != null ? `Число пути: ${data.life_path}` : null,
+            data.mission ? `Миссия: ${data.mission}` : null,
             "Опоры:",
-            ...data.pillars.map((item) => `- ${item}`),
+            ...(data.pillars || []).map((item) => `- ${item}`),
             "Ежедневный протокол:",
-            ...data.daily_protocol.map((item) => `- ${item}`),
+            ...(data.daily_protocol || []).map((item) => `- ${item}`),
             "Фокус-вопросы:",
-            ...data.focus_questions.map((item) => `- ${item}`),
-          ].join("\n");
+            ...(data.focus_questions || []).map((item) => `- ${item}`),
+          ].filter((line) => line !== null && line !== undefined && line !== "").join("\\n");
         } catch (e) {
           purposeOut.textContent = `Ошибка карты: ${e.message}`;
         }
