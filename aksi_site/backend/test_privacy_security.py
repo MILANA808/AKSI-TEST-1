@@ -11,7 +11,7 @@ def test_public_identity_and_prompt_do_not_embed_personal_profile_data(tmp_path,
         response = client.get("/api/identity")
         assert response.status_code == 200
         body = response.json()
-        assert body["manifest"]["configured_identity"] == "AKSI local instance"
+        assert body["manifest"]["configured_identity"] == "AKSI local instance."
         assert not re.search(r"\b\d{2}\.\d{2}\.\d{4}\b", app_module.build_system_prompt())
         assert "Профиль владельца:" not in app_module.build_system_prompt()
 
